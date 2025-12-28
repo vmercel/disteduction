@@ -1,0 +1,26 @@
+{
+  "name": "distance-education-system",
+  "version": "1.0.0",
+  "description": "AI-powered Distance Education Administration & Evaluation System",
+  "private": true,
+  "workspaces": [
+    "mobileui",
+    "server",
+    "webui"
+  ],
+  "scripts": {
+    "install:all": "npm install && cd mobileui && npm install && cd ../server && npm install",
+    "dev:mobile": "cd mobileui && npm start",
+    "dev:web": "cd webui && npm run dev",
+    "dev:server": "cd server && npm run dev",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:mobile\"",
+    "build:server": "cd server && npm run build",
+    "build:mobile": "cd mobileui && npx expo prebuild",
+    "build:web": "cd webui && npm run build",
+    "start:server": "cd server && npm start",
+    "lint": "cd mobileui && npm run lint && cd ../server && npm run lint && cd ../webui && npm run lint"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
